@@ -2,29 +2,24 @@
 import 'package:flutter/material.dart';
 
 // Función principal (entry point) de toda app Flutter
-// 'runApp()' inicializa la aplicación y muestra el widget indicado (MyApp)
 void main() {
   runApp(const MyApp());
 }
 
-// Clase principal de la aplicación, que extiende StatelessWidget
-// StatelessWidget se usa porque no tiene estado mutable (no cambia dinámicamente)
+// Clase principal de la aplicación (widget raíz)
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-// Método build: construye el árbol de widgets que forman la interfaz
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // Quita el banner de modo debug en la esquina superior derecha
-      debugShowCheckedModeBanner: false,
-      // Título de la aplicación (visible en la multitarea o web)
+      debugShowCheckedModeBanner: false, // Oculta el banner "Debug"
       title: 'Welcome to Flutter',
-      // Define cuál será la pantalla principal al iniciar la app
       home: const HomePage(),
     );
   }
 }
+
 // Clase HomePage: representa la pantalla principal de la app
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -32,23 +27,88 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // Scaffold crea la estructura básica visual de Material Design
-      // Incluye AppBar, Body, FloatingActionButton, Drawer, etc.
-
-
-      // AppBar: barra superior de la pantalla  
       appBar: AppBar(
-        // Texto que aparecerá en la barra superior
         title: const Text('Welcome to Flutter'),
       ),
-      // Body: contenido principal de la pantalla
-      body: const Center(
-        // Center centra su hijo (en este caso un texto) tanto vertical como horizontalmente
-        child: Text(
-          // Texto que se mostrará en el centro de la pantalla
-          'Hello World',
-          // Define estilo: tamaño de fuente de 24 píxeles
-          style: TextStyle(fontSize: 24),
+
+      // El cuerpo contendrá una combinación de Row, Column, Stack y Container
+      body: Center(
+        // Center centrará toda la columna en la pantalla
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center, // Centra verticalmente
+          children: [
+            // ===== TEXT =====
+            const Text(
+              'Hello World', // Texto simple
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 20), // Espacio vertical
+
+            // ===== ROW =====
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center, // Centra horizontalmente
+              children: const [
+                Icon(Icons.star, color: Colors.amber),
+                SizedBox(width: 10),
+                Text('Este es un Row con íconos y texto'),
+                SizedBox(width: 10),
+                Icon(Icons.favorite, color: Colors.red),
+              ],
+            ),
+
+            const SizedBox(height: 20),
+
+            // ===== CONTAINER =====
+            Container(
+              width: 200,
+              height: 100,
+              decoration: BoxDecoration(
+                color: Colors.blueAccent,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              alignment: Alignment.center,
+              child: const Text(
+                'Soy un Container',
+                style: TextStyle(color: Colors.white, fontSize: 18),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // ===== STACK =====
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                // Fondo: contenedor cuadrado
+                Container(
+                  width: 120,
+                  height: 120,
+                  decoration: BoxDecoration(
+                    color: Colors.greenAccent,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                // Elemento encima
+                const Icon(
+                  Icons.flutter_dash,
+                  size: 60,
+                  color: Colors.white,
+                ),
+                // Texto superpuesto en la parte inferior
+                const Positioned(
+                  bottom: 5,
+                  child: Text(
+                    'Stack Widget',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
